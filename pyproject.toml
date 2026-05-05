@@ -1,0 +1,50 @@
+[project]
+name = "conecta-endpoint"
+version = "0.1.0"
+description = "Conecta Endpoint API"
+authors = [
+    { name = "Naveen Kumar Govindaraj" }
+]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "asyncpg",
+    "pydantic",
+    "pydantic-settings",
+    "openai",
+    "azure-identity",
+    "python-dotenv",
+    "uuid",
+    "greenlet",
+    "streamlit",
+    "requests",
+    "azure-ai-inference",
+    "azure-keyvault-secrets",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# --- Environment management via Hatch ---
+
+[tool.hatch.envs.default]
+python = "3.10"
+dependencies = [
+    "pytest",
+]
+
+[tool.hatch.envs.local]
+description = "Local environment: uses .env file for credentials"
+env-vars = { ENVIRONMENT = "LOCAL" }
+
+[tool.hatch.envs.dev]
+description = "Dev environment: uses Azure Key Vault for credentials"
+env-vars = { ENVIRONMENT = "DEV" }
+# Note: Ensure AZURE_KEYVAULT_URL is set in your environment
+
+[tool.hatch.build.targets.wheel]
+packages = ["api", "core", "db", "models", "schemas", "services"]
+ 

@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+asyncpg
+pydantic
+pydantic-settings
+openai
+azure-identity
+python-dotenv
+uuid
+greenlet
+azure-ai-inference
+azure-keyvault-secrets
+hatch 
+reportlab 
+python-docx
