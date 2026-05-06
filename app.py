@@ -139,7 +139,8 @@ with st.sidebar:
         col1, col2 = st.sidebar.columns([0.80, 0.20])
         
         with col1:
-            button_label = f"💬 {title[:18]}..."
+            count = session.get("query_count", 0)
+            button_label = f"💬 {title[:15]}... ({count})"
             if st.button(button_label, key=f"session_{session_id}", use_container_width=True, type="secondary" if not is_active else "primary"):
                 if load_session(session_id):
                     st.rerun()

@@ -34,7 +34,10 @@ async def create_chat(payload: ChatSessionCreate, db: AsyncSession = Depends(get
         logger.info("Create chat request received")
 
         # 1. Create session
-        new_session = ChatSession(title=payload.query[:30] + "...")
+        new_session = ChatSession(
+            title=payload.query[:30] + "...",
+            query_count=1
+        )
         db.add(new_session)
         await db.flush()
 
@@ -158,6 +161,9 @@ async def add_message_to_chat(
             logger.warning(f"Chat session not found: {id}")
             raise HTTPException(status_code=404, detail="Chat session not found")
 
+        # 1.5 Update query count
+        session.query_count = (session.query_count or 0) + 1
+        
         # 2. Save user message
         user_message = ChatMessage(
             session_id=id,

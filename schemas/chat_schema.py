@@ -27,6 +27,7 @@ class ChatSessionUpdate(BaseModel):
 
 class ChatSessionInDB(ChatSessionBase):
     id: UUID
+    query_count: int = 0
     created_at: datetime
     updated_at: Optional[datetime] = None
     model_config = ConfigDict(from_attributes=True)

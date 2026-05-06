@@ -1,6 +1,25 @@
-
+# Python
 __pycache__/
 *.pyc
-*.log
-venv/
+*.pyo
+*.pyd
+*.db
+*.sqlite3
 
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
+
+# Migration scripts (optional)
+migrate_db.py
